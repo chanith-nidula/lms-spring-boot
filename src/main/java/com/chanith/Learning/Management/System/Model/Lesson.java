@@ -6,7 +6,8 @@ import jakarta.persistence.*;
 @Table(name = "Lesson")
 public class Lesson {
     @Id
-    int id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    Long id;
     String title;
     String content;
     @ManyToOne
@@ -16,18 +17,18 @@ public class Lesson {
     public Lesson() {
     }
 
-    public Lesson(int id, String title, String content, Course course) {
+    public Lesson(Long id, String title, String content, Course course) {
         this.id = id;
         this.title = title;
         this.content = content;
         this.course = course;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

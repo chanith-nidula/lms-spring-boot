@@ -14,12 +14,20 @@ public class EnrollmentService {
         this.repo = repo;
     }
 
-    public List<Enrollment> getByStudent(Long id) {
-        return repo.findByStudentId(id);
+    public List<Enrollment> getByStudent(Long studentId) {
+        return repo.findByStudentId(studentId);
     }
 
-    public List<Enrollment> getByCourse(Long id) {
-        return repo.findByCourseId(id);
+    public List<Enrollment> getByCourse(Long courseId) {
+        return repo.findByCourseId(courseId);
     }
 
+    public Enrollment enroll(Enrollment enrollment) {
+        enrollment.setId(null);
+        return repo.save(enrollment);
+    }
+
+    public void unenroll(Long id) {
+        repo.deleteById(id);
+    }
 }

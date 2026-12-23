@@ -10,7 +10,7 @@ import java.util.Optional;
 
 @Service
 public class UserService {
-    public final UserRepository repo;
+    private final UserRepository repo;
 
     public UserService(UserRepository repo) {
         this.repo = repo;
@@ -20,12 +20,28 @@ public class UserService {
         return repo.findAll();
     }
 
-    public List<User> getByRole(String role) {
-        return repo.findUsersByRole(role);
+    public Optional<User> getById(Long id) {
+        return repo.findById(id);
     }
 
     public Optional<User> getByEmail(String email) {
         return repo.findByEmail(email);
     }
 
+    public List<User> getByName(String name) {
+        return repo.findUsersByName(name);
+    }
+
+    public List<User> getByRole(String role) {
+        return repo.findUsersByRole(role);
+    }
+
+    public User createUser(User user) {
+        user.setId(null);
+        return repo.save(user);
+    }
+
+    public void deleteUser(Long id) {
+        repo.deleteById(id);
+    }
 }
