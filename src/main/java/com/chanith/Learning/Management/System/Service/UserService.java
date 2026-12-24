@@ -2,6 +2,7 @@ package com.chanith.Learning.Management.System.Service;
 
 import com.chanith.Learning.Management.System.Model.User;
 import com.chanith.Learning.Management.System.Repository.UserRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import javax.management.relation.Role;
@@ -11,6 +12,7 @@ import java.util.Optional;
 @Service
 public class UserService {
     private final UserRepository repo;
+    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
     public UserService(UserRepository repo) {
         this.repo = repo;
@@ -38,6 +40,7 @@ public class UserService {
 
     public User createUser(User user) {
         user.setId(null);
+        user.setPassword(encoder.encode(user.getPassword()));
         return repo.save(user);
     }
 
