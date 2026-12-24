@@ -33,8 +33,17 @@ public class CourseService {
 
     //Update
 
-    public Course saveCourse(Course course){
+    public Course createCourse(Course course) {
+        course.setId(null);
         return repo.save(course);
+    }
+
+    public Optional<Course> updateCourse(Long id, Course data) {
+        return repo.findById(id).map(course -> {
+            course.setTitle(data.getTitle());
+            course.setDescription(data.getDescription());
+            return repo.save(course);
+        });
     }
 
 
