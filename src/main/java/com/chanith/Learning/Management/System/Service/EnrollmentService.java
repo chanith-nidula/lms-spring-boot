@@ -2,7 +2,9 @@ package com.chanith.Learning.Management.System.Service;
 
 import com.chanith.Learning.Management.System.Model.Enrollment;
 import com.chanith.Learning.Management.System.Repository.EnrollmentRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -23,6 +25,11 @@ public class EnrollmentService {
     }
 
     public Enrollment enroll(Enrollment enrollment) {
+        if (repo.existsByStudentIdAndCourseId(
+                enrollment.getStudent().getId(),
+                enrollment.getCourse().getId())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Already enrolled");
+        }
         enrollment.setId(null);
         return repo.save(enrollment);
     }
