@@ -2,6 +2,7 @@ package com.chanith.Learning.Management.System.Controller;
 
 import com.chanith.Learning.Management.System.Model.Course;
 import com.chanith.Learning.Management.System.Service.CourseService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -38,7 +39,7 @@ public class CourseController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Course create(@RequestBody Course course) {
+    public Course create(@Valid @RequestBody Course course) {
         return service.createCourse(course);
     }
 

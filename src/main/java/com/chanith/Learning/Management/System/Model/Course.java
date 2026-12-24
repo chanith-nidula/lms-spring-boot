@@ -1,6 +1,7 @@
 package com.chanith.Learning.Management.System.Model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "Course")
@@ -8,7 +9,10 @@ public class Course {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
+
+    @NotBlank
     String title;
+
     String description;
     @ManyToOne
     @JoinColumn(name = "instructor_id")
